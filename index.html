@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Trang Sách">
+<meta name="theme-color" content="#1f4d46"><title>Trang Sách</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#eef2ee;--ink:#17231f;--ac:#1f4d46;--on:#fff;--size:19px;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#101a18;--ink:#dce6e0;--ac:#8fc7b6;--on:#10201c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui;padding:env(safe-area-inset-top) 20px calc(90px + env(safe-area-inset-bottom))}
+main{max-width:38em;margin:auto}h1,h2,#text{font-family:"Iowan Old Style",Georgia,serif}
+button,.add,select{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--ac);border-radius:8px;background:none;color:var(--ink)}
+.add{display:inline-block;background:var(--ac);color:var(--on)}
+li{display:flex;gap:8px;margin:10px 0}ul{padding:0}li button:first-child{flex:1;text-align:left;border-width:0 0 0 6px}
+#text{font-size:var(--size);line-height:1.7}#text p.on{background:color-mix(in srgb,var(--ac) 25%,transparent)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;background:var(--bg);padding:10px 6px calc(10px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}select{max-width:100%}
+</style></head><body><main>
+<section id="lib"><h1>Trang Sách</h1>
+<label class="add">Thêm sách (EPUB, PDF, DOCX, FB2, TXT)<input id="file" type="file" accept=".epub,.txt,.pdf,.docx,.fb2" hidden></label>
+<button id="backup">Sao lưu</button> <label class="add">Khôi phục<input id="restore" type="file" accept=".json" hidden></label><p id="msg" role="status"></p><ul id="list"></ul>
+<p>Cài lên iPhone: mở bằng Safari, chạm Chia sẻ, chọn “Thêm vào MH chính”.</p></section>
+<section id="read" hidden><button id="back">Thư viện</button> <select id="toc" aria-label="Mục lục"></select> <button id="find">Tìm</button><h2 id="title"></h2><div id="text"></div></section>
+</main><nav id="bar" hidden><button id="prev">Trước</button><button id="speak">Nghe</button><button id="next">Sau</button><button id="small">A−</button><button id="big">A+</button></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="app.js"></script></body></html>
